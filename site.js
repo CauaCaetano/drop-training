@@ -16,8 +16,11 @@ function arma(){const P=nos.map(pos),T=[];
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;let e=0;
 addEventListener('scroll',()=>{if(calmo||e)return;e=requestAnimationFrame(()=>{e=0;M.style.setProperty('--g',scrollY*.45+'deg');M.style.setProperty('--x',scrollY*.35+'px')})},{passive:true});
 // pino no horário
-const B=$$('.pilha button'),pin=$('.pino');let sel=4;
-function pino(){const w=B[0].offsetHeight*.55;$('.topo').style.setProperty('--s',-w+'px');B.forEach((b,i)=>{b.style.setProperty('--s',i<=sel?-w+'px':'0px');b.setAttribute('aria-checked',i==sel);b.tabIndex=i==sel?0:-1});const b=B[sel];pin.style.setProperty('--p',b.offsetTop+b.offsetHeight*.5-w-pin.offsetHeight*.265+'px');const h=b.textContent;$('#marca').textContent='Marcar aula das '+h;$('#marca').href=zap(`Oi! Quero marcar uma aula na Drop às ${h}.`);$('#marca').target='_blank';$('#marca').rel='noopener'}
+const B=$$('.pilha button'),pin=$('.pino');let sel=5,hora='18h';const cx=$('.hs'),HS=[['5h','6h'],['7h','8h'],['9h','10h','11h'],['12h','13h'],['14h','15h','16h'],['17h','18h'],['19h','20h']];
+function horas(){cx.replaceChildren(...HS[sel].map(h=>{const b=document.createElement('button');b.type='button';b.textContent=h;b.setAttribute('aria-pressed',h==hora);b.onclick=()=>{hora=h;horas()};return b}));const m=$('#marca');m.textContent='Marcar aula das '+hora;m.href=zap(`Oi! Quero marcar uma aula na Drop às ${hora}.`);m.target='_blank';m.rel='noopener'}
+
+function pino(){const w=B[0].offsetHeight*.55;$('.topo').style.setProperty('--s',-w+'px');B.forEach((b,i)=>{b.style.setProperty('--s',i<=sel?-w+'px':'0px');b.setAttribute('aria-checked',i==sel);b.tabIndex=i==sel?0:-1});const b=B[sel];pin.style.setProperty('--p',b.offsetTop+b.offsetHeight*.5-w-pin.offsetHeight*.265+'px');if(!HS[sel].includes(hora)||!cx.firstChild){if(!HS[sel].includes(hora))hora=HS[sel][0];horas()}}
 B.forEach((b,i)=>{b.onclick=()=>{sel=i;pino()};b.onkeydown=k=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[k.key];if(d){k.preventDefault();sel=(sel+d+B.length)%B.length;pino();B[sel].focus()}}});
 new ResizeObserver(arma).observe(M);addEventListener('load',arma);document.fonts.ready.then(arma);arma();
 const D=$('.amplia'),I=D.querySelector('img');for(const f of $$('[data-abre]')){f.tabIndex=0;f.role='button';const v=()=>{I.src=f.currentSrc||f.src;I.alt=f.alt;D.showModal()};f.onclick=v;f.onkeydown=k=>{if(k.key=='Enter'||k.key==' '){k.preventDefault();v()}}}D.onclick=()=>D.close();
+const PV=new IntersectionObserver(L=>{for(const{target:v,isIntersecting:i}of L){if(i&&!calmo){if(!v.src)v.src=v.dataset.v;v.play().catch(()=>{})}else v.pause()}},{rootMargin:'120px'});for(const v of $$('[data-v]')){v.muted=true;PV.observe(v)}
