@@ -1,0 +1,23 @@
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],M=$('#maq'),Z='5516993688060',zap=t=>`https://wa.me/${Z}?text=${encodeURIComponent(t)}`;
+for(const a of $$('[data-zap]')){a.href=zap(a.dataset.zap);a.target='_blank';a.rel='noopener'}
+// cada foto ganha dois mosquetões presos no cabo
+for(const f of $$('.pend'))for(const x of [.1,.9]){const g=document.createElement('span');g.className='gan';g.dataset.x=x;g.innerHTML='<i></i><img src="arte/mosquetao.webp" alt="">';f.append(g)}
+const nos=['n0','r1','r2','r3','r4','r5','r6','r7','r8','r9'].map(i=>$('#'+i)),cabos=nos.map(()=>{const c=document.createElement('i');c.className='cabo';M.append(c);return c});
+const pos=e=>{const r=e.getBoundingClientRect(),m=M.getBoundingClientRect();return{x:r.left-m.left+r.width/2,y:r.top-m.top+r.height/2,r:e.classList.contains('rol')?e.offsetWidth/2-4:0}};
+const estica=(c,a,b)=>{const L=Math.hypot(b.x-a.x,b.y-a.y);c.style.width=L+'px';c.style.left=a.x+'px';c.style.top=a.y-4.5+'px';c.style.transform=`rotate(${Math.atan2(b.y-a.y,b.x-a.x)}rad)`};
+function arma(){const P=nos.map(pos),T=[];
+ for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],vert=Math.abs(b.x-a.x)<innerWidth*.25,d=Math.sign(b.x-a.x)||1;let p,q;
+  if(vert){const lado=a.x>innerWidth/2?1:-1;p={x:a.x+lado*a.r,y:a.y};q={x:b.x+lado*b.r,y:b.y}}else{p={x:a.x,y:a.y-a.r};q={x:b.x,y:b.y-b.r}}
+  T[i]=[p,q];estica(cabos[i],p,q)}
+ const f=P[9],n=pos($('#n9'));estica(cabos[9],{x:n.x,y:f.y},{x:n.x,y:n.y});
+ for(const g of $$('.gan')){const F=g.parentNode,t=T[+F.dataset.c],r=F.getBoundingClientRect(),m=M.getBoundingClientRect(),x=r.left-m.left+r.width*g.dataset.x;g.style.left=r.width*g.dataset.x-13+'px';const y=t[0].y+(t[1].y-t[0].y)*(x-t[0].x)/(t[1].x-t[0].x),h=r.top-m.top-y-46;const i=g.firstChild;if(h>4){i.style.display='block';i.style.width=h+'px'}else i.style.display='none'}
+ pino()}
+// a página é a máquina: rolou, o cabo corre e a roldana gira
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;let e=0;
+addEventListener('scroll',()=>{if(calmo||e)return;e=requestAnimationFrame(()=>{e=0;M.style.setProperty('--g',scrollY*.45+'deg');M.style.setProperty('--x',scrollY*.35+'px')})},{passive:true});
+// pino no horário
+const B=$$('.pilha button'),pin=$('.pino');let sel=4;
+function pino(){const w=B[0].offsetHeight*.55;$('.topo').style.setProperty('--s',-w+'px');B.forEach((b,i)=>{b.style.setProperty('--s',i<=sel?-w+'px':'0px');b.setAttribute('aria-checked',i==sel);b.tabIndex=i==sel?0:-1});const b=B[sel];pin.style.setProperty('--p',b.offsetTop+b.offsetHeight*.5-w-pin.offsetHeight*.265+'px');const h=b.textContent;$('#marca').textContent='Marcar aula das '+h;$('#marca').href=zap(`Oi! Quero marcar uma aula na Drop às ${h}.`);$('#marca').target='_blank';$('#marca').rel='noopener'}
+B.forEach((b,i)=>{b.onclick=()=>{sel=i;pino()};b.onkeydown=k=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[k.key];if(d){k.preventDefault();sel=(sel+d+B.length)%B.length;pino();B[sel].focus()}}});
+new ResizeObserver(arma).observe(M);addEventListener('load',arma);document.fonts.ready.then(arma);arma();
+const D=$('.amplia'),I=D.querySelector('img');for(const f of $$('[data-abre]')){f.tabIndex=0;f.role='button';const v=()=>{I.src=f.currentSrc||f.src;I.alt=f.alt;D.showModal()};f.onclick=v;f.onkeydown=k=>{if(k.key=='Enter'||k.key==' '){k.preventDefault();v()}}}D.onclick=()=>D.close();
