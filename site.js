@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],M=$('#maq'),Z='5516993688060',zap=t=>`https://wa.me/${Z}?text=${encodeURIComponent(t)}`;
 for(const a of $$('[data-zap]')){a.href=zap(a.dataset.zap);a.target='_blank';a.rel='noopener'}
 // cada foto ganha dois mosquetões presos no cabo
-for(const f of $$('.pend'))for(const x of [.1,.9]){const g=document.createElement('span');g.className='gan';g.dataset.x=x;g.innerHTML='<i></i><img src="arte/mosquetao.webp" alt="">';f.append(g)}
+for(const f of $$('.pend'))for(const x of [.1,.9]){const g=document.createElement('span');g.className='gan';g.dataset.x=x;g.innerHTML='<i></i><img src="arte/mosquetao.webp?v=a4a332b1" alt="">';f.append(g)}
 const nos=['n0','r1','r2','r3','r4','r5','r6','r7','r8','r9'].map(i=>$('#'+i)),cabos=nos.map(()=>{const c=document.createElement('i');c.className='cabo';M.append(c);return c});
 const pos=e=>{const r=e.getBoundingClientRect(),m=M.getBoundingClientRect();return{x:r.left-m.left+r.width/2,y:r.top-m.top+r.height/2,r:e.classList.contains('rol')?e.offsetWidth/2-4:0}};
 const estica=(c,a,b)=>{const L=Math.hypot(b.x-a.x,b.y-a.y);c.style.width=L+'px';c.style.left=a.x+'px';c.style.top=a.y-4.5+'px';c.style.transform=`rotate(${Math.atan2(b.y-a.y,b.x-a.x)}rad)`};
