@@ -10,7 +10,7 @@ function arma(){pino();const P=nos.map(pos),T=[];
   if(vert){const lado=a.x>innerWidth/2?1:-1;p={x:a.x+lado*a.r,y:a.y};q={x:b.x+lado*b.r,y:b.y}}else{p={x:a.x,y:a.y-a.r};q={x:b.x,y:b.y-b.r}}
   T[i]=[p,q];estica(cabos[i],p,q)}
  const f=P[9],n=pos($('#n9'));estica(cabos[9],{x:n.x,y:f.y},{x:n.x,y:n.y});
- for(const g of $$('.gan')){const F=g.parentNode,t=T[+F.dataset.c],r=F.getBoundingClientRect(),m=M.getBoundingClientRect(),x=r.left-m.left+r.width*g.dataset.x;g.style.left=r.width*g.dataset.x-13+'px';const y=t[0].y+(t[1].y-t[0].y)*(x-t[0].x)/(t[1].x-t[0].x),h=r.top-m.top-y-46;const i=g.firstChild;if(h>4){i.style.display='block';i.style.width=h+'px'}else i.style.display='none'}}
+ for(const g of $$('.gan')){const F=g.parentNode,t=T[+F.dataset.c],r=F.getBoundingClientRect(),m=M.getBoundingClientRect(),fl=r.left-m.left,fo=innerWidth>760?$('#r1').offsetWidth/2+18:34,e0=Math.min(t[0].x,t[1].x)+fo,e1=Math.max(t[0].x,t[1].x)-fo,x=Math.min(e1,Math.max(e0,fl+r.width*g.dataset.x));g.style.left=x-fl-13+'px';const y=t[0].y+(t[1].y-t[0].y)*(x-t[0].x)/(t[1].x-t[0].x),h=r.top-m.top-y-46;const i=g.firstChild;if(h>4){i.style.display='block';i.style.width=h+'px'}else i.style.display='none'}}
 // a página é a máquina: rolou, o cabo corre e a roldana gira
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;let e=0;
 addEventListener('scroll',()=>{if(calmo||e)return;e=requestAnimationFrame(()=>{e=0;M.style.setProperty('--g',scrollY*.45+'deg');M.style.setProperty('--x',scrollY*.35+'px')})},{passive:true});
