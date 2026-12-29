@@ -26,5 +26,6 @@ PL.forEach((p,i)=>{p.onclick=()=>vai(i);p.onkeydown=k=>{const d={ArrowDown:1,Arr
 new ResizeObserver(arma).observe(M);addEventListener('load',arma);document.fonts.ready.then(arma);arma();
 const D=$('.amplia'),I=D.querySelector('img');for(const f of $$('[data-abre]')){f.tabIndex=0;f.role='button';const v=()=>{I.src=f.currentSrc||f.src;I.alt=f.alt;D.showModal()};f.onclick=v;f.onkeydown=k=>{if(k.key=='Enter'||k.key==' '){k.preventDefault();v()}}}D.onclick=()=>D.close();
 const PV=new IntersectionObserver(L=>{for(const{target:v,isIntersecting:i}of L){if(i&&!calmo){if(!v.src)v.src=v.dataset.v;v.play().catch(()=>{})}else v.pause()}},{rootMargin:'120px'});for(const v of $$('[data-v]')){v.muted=true;PV.observe(v)}
-// o som só entra quando a pessoa pede, e o vídeo volta ao começo
-const S=$('.som'),W=$('.qd video');S.onclick=()=>{const liga=W.muted;if(!W.src)W.src=W.dataset.v;W.muted=!liga;if(liga)W.currentTime=0;W.play().catch(()=>{});S.textContent=liga?'Tirar o som':'Ouvir o Rodrigo'}
+// o som só entra quando a pessoa pede: o vídeo volta ao começo e o outro fica mudo
+const SO=$$('.som'),som=(b,liga)=>{const v=b.parentNode.querySelector('video');v.muted=!liga;b.setAttribute('aria-pressed',liga);b.setAttribute('aria-label',liga?'Desligar o som':'Ligar o som');return v};
+for(const b of SO)b.onclick=()=>{const liga=b.getAttribute('aria-pressed')!='true';for(const o of SO)if(o!=b)som(o,false);const v=som(b,liga);if(liga){if(!v.src)v.src=v.dataset.v;v.currentTime=0}v.play().catch(()=>{})};
