@@ -53,7 +53,7 @@ footer{background:var(--k) url(arte/tinta.webp?v=3cc9a0fb);color:var(--r);border
  .topo h1{position:relative;left:auto;top:auto;padding-top:14px;width:auto;margin:0 20px}.topo.topo{height:auto}
  .topo figure{position:relative;left:auto;top:auto;width:auto;height:auto}
  .frase{position:relative;left:auto;top:auto;width:auto;padding:26px 20px 0}.frase p{font-size:9.6vw;margin-bottom:22px}.frase .bt{font-size:20px}
- .dono{margin:34px 20px 0 16vw}.topo .dono{aspect-ratio:.9}.ini .t1{width:52vw;top:auto;height:20vw}.ini .t2{left:calc(52vw - 1px);top:auto;height:42vw}.entra .ini{padding-bottom:8vw;display:flex;flex-direction:column}.ini.topo .dono{flex:1;aspect-ratio:auto;min-height:92vw}
+ .dono{margin:34px 20px 0 16vw}.topo .dono{aspect-ratio:.9}.ini .t1{width:52vw;top:auto;height:20vw}.ini .t2{left:calc(52vw - 1px);top:auto;height:42vw}.entra .ini{padding-bottom:8vw;display:flex;flex-direction:column}.ini.topo .dono video{position:absolute;inset:0}.ini.topo .dono{flex:1;aspect-ratio:auto;min-height:92vw}
  .cir.topo,.mus.topo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 20px 40px}.cir.topo h1,.mus.topo h1{grid-column:1/3;margin:0}
  .cir.topo .t1,.mus.topo .t1{width:50vw;top:62vw}.cir.topo .t2,.mus.topo .t2{left:calc(50vw - 1px);top:84vw}
  .cir.topo figure>:first-child,.mus.topo figure>:first-child{position:absolute;inset:0}.topo.topo .p1{aspect-ratio:auto;height:100%;grid-row:2/4}.topo .p2{aspect-ratio:.86}.topo .p3{aspect-ratio:1}.topo .p4{aspect-ratio:.86}.topo .p5{aspect-ratio:.86}.topo .p6{aspect-ratio:1.05;grid-column:1/3}
