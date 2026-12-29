@@ -14,15 +14,15 @@ function arma(){pino();const P=nos.map(pos),T=[];
 // a página é a máquina: rolou, o cabo corre e a roldana gira
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;let e=0;
 addEventListener('scroll',()=>{if(calmo||e)return;e=requestAnimationFrame(()=>{e=0;M.style.setProperty('--g',scrollY*.45+'deg');M.style.setProperty('--x',scrollY*.35+'px')})},{passive:true});
-// toca na hora gravada na placa, ou digita a hora exata, e o pino vai junto
-const B=$$('.pl button'),PL=$$('.pl'),pin=$('.pino'),ex=$('#exata');let min=18*60;
-const diz=m=>`${m/60|0}h${m%60?String(m%60).padStart(2,'0'):''}`;
-function pino(){const h=min/60|0,sel=(h-5)>>1,w=PL[0].offsetHeight*.55,t=$('.topo');t.style.setProperty('--s',-w+'px');PL.forEach((p,i)=>p.style.setProperty('--s',i<=sel?-w+'px':'0px'));
- B.forEach(b=>{const on=+b.dataset.h==h;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});const p=PL[sel];pin.style.setProperty('--p',p.offsetTop+p.offsetHeight*.5-w-pin.offsetHeight*.265+'px');
- $('#n9').style.top=t.offsetTop+t.offsetHeight*.3-w+'px';const a=$('#marca');a.textContent='Marcar aula das '+diz(min);a.href=zap(`Oi! Quero marcar uma aula na Drop às ${diz(min)}.`);a.target='_blank';a.rel='noopener'}
-const poe=m=>{min=m;const h=m/60|0;ex.replaceChildren(...Array.from({length:12},(_,i)=>new Option(diz(h*60+i*5),h*60+i*5)));ex.value=m;pino()};
-B.forEach((b,i)=>{b.onclick=()=>poe(b.dataset.h*60);b.onkeydown=k=>{const d={ArrowDown:2,ArrowRight:1,ArrowUp:-2,ArrowLeft:-1}[k.key];if(d){k.preventDefault();const n=B[(i+d+B.length)%B.length];poe(n.dataset.h*60);n.focus()}}});
-ex.onchange=()=>{min=+ex.value;pino()};poe(min);
+// toca em qualquer ponto da placa, o pino vai para ela e os horários aparecem ao lado
+const PL=$$('.pl'),pin=$('.pino'),cx=$('.hs');let sel=6,min=18*60;
+const diz=m=>`${m/60|0}h${m%60||''}`;
+function pino(){const w=PL[0].offsetHeight*.55,t=$('.topo');t.style.setProperty('--s',-w+'px');PL.forEach((p,i)=>{p.style.setProperty('--s',i<=sel?-w+'px':'0px');p.setAttribute('aria-checked',i==sel);p.tabIndex=i==sel?0:-1});
+ const p=PL[sel];pin.style.setProperty('--p',p.offsetTop+p.offsetHeight*.5-w-pin.offsetHeight*.265+'px');$('#n9').style.top=t.offsetTop+t.offsetHeight*.3-w+'px'}
+function horas(){cx.replaceChildren(...[0,30,60,90].map(k=>{const m=(5+sel*2)*60+k,b=document.createElement('button');b.type='button';b.textContent=diz(m);b.setAttribute('aria-pressed',m==min);b.onclick=()=>{min=m;horas();cx.children[k/30].focus()};return b}));
+ const a=$('#marca');a.textContent='Marcar aula das '+diz(min);a.href=zap(`Oi! Quero marcar uma aula na Drop às ${diz(min)}.`);a.target='_blank';a.rel='noopener'}
+const vai=i=>{sel=i;min=(5+i*2)*60;pino();horas()};
+PL.forEach((p,i)=>{p.onclick=()=>vai(i);p.onkeydown=k=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[k.key];if(d){k.preventDefault();vai((sel+d+PL.length)%PL.length);PL[sel].focus()}}});horas();
 new ResizeObserver(arma).observe(M);addEventListener('load',arma);document.fonts.ready.then(arma);arma();
 const D=$('.amplia'),I=D.querySelector('img');for(const f of $$('[data-abre]')){f.tabIndex=0;f.role='button';const v=()=>{I.src=f.currentSrc||f.src;I.alt=f.alt;D.showModal()};f.onclick=v;f.onkeydown=k=>{if(k.key=='Enter'||k.key==' '){k.preventDefault();v()}}}D.onclick=()=>D.close();
 const PV=new IntersectionObserver(L=>{for(const{target:v,isIntersecting:i}of L){if(i&&!calmo){if(!v.src)v.src=v.dataset.v;v.play().catch(()=>{})}else v.pause()}},{rootMargin:'120px'});for(const v of $$('[data-v]')){v.muted=true;PV.observe(v)}
