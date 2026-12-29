@@ -56,4 +56,5 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:2.6
  .cam{width:100%;margin-top:84px}.nota{grid-template-columns:1fr;padding:26px var(--m) 46px;gap:34px}.est{margin:18px 0 10px}.fala{gap:24px}
  .hora{grid-template-columns:100%;grid-template-rows:auto;padding:20px var(--m) 44px;gap:0}.pilha{grid-area:auto}.hora .tit{order:0;padding:0;margin:0}.pilha{order:1}.marc{order:2;padding:0}.hs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:16px}.hs button{min-width:0;padding:0;font-size:18px}.hora .bt{display:block;margin:0}#r8{left:auto;right:-18px;top:-88px}#r9{top:-86px;left:calc(50% - var(--r) + 4px)}.viga{top:-72px;height:28px}.pilha::before,.pilha::after{top:-56px}.pl{aspect-ratio:6.1;padding-left:6%}
  .pilha{--w:calc(100vw - 44px);margin:128px 0 34px}.hora .end{font-size:1.1em}footer{padding:22px var(--m)}}
+@media(max-width:379px){.pl{aspect-ratio:5.4}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

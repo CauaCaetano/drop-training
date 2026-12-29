@@ -24,7 +24,7 @@ function horas(){cx.replaceChildren(...[0,30,60,90].map(k=>{const m=(5+sel*2)*60
 const vai=i=>{sel=i;min=(5+i*2)*60;pino();horas()};
 PL.forEach((p,i)=>{p.onclick=()=>vai(i);p.onkeydown=k=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[k.key];if(d){k.preventDefault();vai((sel+d+PL.length)%PL.length);PL[sel].focus()}}});horas();
 new ResizeObserver(arma).observe(M);addEventListener('load',arma);document.fonts.ready.then(arma);arma();
-const D=$('.amplia'),I=D.querySelector('img');for(const f of $$('[data-abre]')){f.tabIndex=0;f.role='button';const v=()=>{I.src=f.currentSrc||f.src;I.alt=f.alt;D.showModal()};f.onclick=v;f.onkeydown=k=>{if(k.key=='Enter'||k.key==' '){k.preventDefault();v()}}}D.onclick=()=>D.close();
+const D=$('.amplia'),I=D.querySelector('img');for(const f of $$('[data-abre]')){f.tabIndex=0;f.role='button';const v=()=>{I.src=f.currentSrc||f.src;I.alt=f.alt;D.showModal()};f.onclick=v;f.onkeydown=k=>{if(k.key=='Enter'||k.key==' '){k.preventDefault();v()}}}D.onclick=()=>D.close();D.onclose=()=>document.activeElement.blur();
 const PV=new IntersectionObserver(L=>{for(const{target:v,isIntersecting:i}of L){if(i&&!calmo){if(!v.src)v.src=v.dataset.v;v.play().catch(()=>{})}else v.pause()}},{rootMargin:'120px'});for(const v of $$('[data-v]')){v.muted=true;PV.observe(v)}
 // o som só entra quando a pessoa pede: o vídeo volta ao começo, o outro fica mudo e aparece o volume
 const CT=$$('.ctl').map(c=>({c,b:c.querySelector('.som'),r:c.querySelector('input'),v:c.parentNode.querySelector('video')}));let vol=.8;
