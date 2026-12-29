@@ -2,14 +2,14 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],M=$
 for(const a of $$('[data-zap]')){a.href=zap(a.dataset.zap);a.target='_blank';a.rel='noopener'}
 // cada foto ganha dois mosquetões presos no cabo
 for(const f of $$('.pend,.qd'))for(const x of [.1,.9]){const g=document.createElement('span');g.className='gan';g.dataset.x=x;g.innerHTML='<i></i><img src="arte/mosquetao.webp?v=a4a332b1" alt="">';f.append(g)}
-const nos=['n0','r1','r2','r3','ra','rb','r4','r5','r6','r7','r8','r9'].map(i=>$('#'+i)),cabos=nos.map(()=>{const c=document.createElement('i');c.className='cabo';M.append(c);return c});
-const pos=e=>{const r=e.getBoundingClientRect(),m=M.getBoundingClientRect();return{x:r.left-m.left+r.width/2,y:r.top-m.top+r.height/2,r:e.classList.contains('rol')?e.offsetWidth/2-4:0}};
+const nos=['n0','r1','r2','r3','ra','rb','r4','r5','r6','r7','r8','r9'].map(i=>$('#'+i)),cabos=nos.map(()=>{const c=document.createElement('i');c.className='cabo';M.append(c);return c});$('.pilha').append(cabos[11]); // o cabo que desce fica dentro da maquina, atras da roldana
+const pos=e=>{const r=e.getBoundingClientRect(),m=M.getBoundingClientRect();return{x:r.left-m.left+r.width/2,y:r.top-m.top+r.height/2,r:e.classList.contains('rol')?e.offsetWidth/2-7:0}};
 const estica=(c,a,b)=>{const L=Math.hypot(b.x-a.x,b.y-a.y);c.style.width=L+'px';c.style.left=a.x+'px';c.style.top=a.y-4.5+'px';c.style.transform=`rotate(${Math.atan2(b.y-a.y,b.x-a.x)}rad)`};
 function arma(){pino();const P=nos.map(pos),T=[];
  for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],vert=i%2==1;let p,q;
   if(vert){const lado=a.x>innerWidth/2?1:-1;p={x:a.x+lado*a.r,y:a.y};q={x:b.x+lado*b.r,y:b.y}}else{p={x:a.x,y:a.y-a.r};q={x:b.x,y:b.y-b.r}}
   T[i]=[p,q];estica(cabos[i],p,q)}
- const f=P[11],n=pos($('#n9'));estica(cabos[11],{x:n.x,y:f.y},{x:n.x,y:n.y});
+ const f=P[11],n=pos($('#n9'));{const q=$('.pilha').getBoundingClientRect(),m=M.getBoundingClientRect(),X=n.x-q.left+m.left,Y=m.top-q.top;estica(cabos[11],{x:X,y:f.y+Y},{x:X,y:n.y+Y})}
  for(const g of $$('.gan')){const F=g.parentNode,t=T[+F.dataset.c],r=F.getBoundingClientRect(),m=M.getBoundingClientRect(),fl=r.left-m.left,fo=innerWidth>760?$('#r1').offsetWidth/2+18:34,e0=Math.min(t[0].x,t[1].x)+fo,e1=Math.max(t[0].x,t[1].x)-fo,x=Math.min(e1,Math.max(e0,fl+r.width*g.dataset.x));g.style.left=x-fl-13+'px';const y=t[0].y+(t[1].y-t[0].y)*(x-t[0].x)/(t[1].x-t[0].x),h=r.top-m.top-y-46;const i=g.firstChild;if(h>4){i.style.display='block';i.style.width=h+'px'}else i.style.display='none'}}
 // a página é a máquina: rolou, o cabo corre e a roldana gira
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;let e=0;
